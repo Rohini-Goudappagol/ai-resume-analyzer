@@ -1,6 +1,7 @@
 import ATSScore from "./ATSScore";
+import type { ResumeAnalysisData } from "../types/resume";
 
-const ResumeAnalysis = ({ analysis }) => {
+const ResumeAnalysis = ({ analysis }:{analysis:ResumeAnalysisData}) => {
   return (
     <div className="max-w-4xl mx-auto space-y-4 p-4">
       <h2 className="text-2xl font-bold text-gray-800 text-center">Resume Analysis</h2>

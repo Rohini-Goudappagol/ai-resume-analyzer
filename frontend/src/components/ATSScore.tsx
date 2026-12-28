@@ -1,4 +1,4 @@
-const ATSScore = ({ score }) => {
+const ATSScore = ({ score }:{score : number}) => {
     const safeScore = Math.min(100, Math.max(0, Number(score) || 0));
   return (
     <div className="flex flex-col items-center gap-2">

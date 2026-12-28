@@ -1,21 +1,22 @@
-import { useState } from "react";
+import { ChangeEvent, useState } from "react";
 import analyzeResume from "../services/resumeService";
 import ResumeAnalysis from "./ResumeAnalysis";
+import type { ResumeAnalysisData } from "../types/resume";
 
 const ResumeUpload = () => {
-  const [selectedFile, setSelectedFile] = useState(null);
-  const [analysis, setAnalysis] = useState(null);
+  const [selectedFile, setSelectedFile] = useState<File|null>(null);
+  const [analysis, setAnalysis] = useState<ResumeAnalysisData|null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
 
-  const handleFileChange = (event) => {
+  const handleFileChange = (event : ChangeEvent<HTMLInputElement>) => {
     setError("");
     setAnalysis(null);
-    setSelectedFile(event.target.files[0]);
+    setSelectedFile(event.currentTarget.files?.[0] ?? null);
   };
   const handleAnalyze = async () => {
     const formData = new FormData();
-
+    if (!selectedFile) return;
     formData.append("resume", selectedFile);
     setError("");
     setIsLoading(true);
