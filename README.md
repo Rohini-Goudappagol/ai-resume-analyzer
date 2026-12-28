@@ -64,3 +64,57 @@ API keys and environment variables are stored in local environment files and are
 - TypeScript implementation of the frontend.
 - Additional resume analysis capabilities.
 - Further UI and user experience improvements.
+
+## Prerequisites
+
+- Node.js
+- npm
+- Google Gemini API Key
+
+## Installation and Setup
+
+### 1. Clone the repository
+
+git clone https://github.com/Rohini-Goudappagol/ai-resume-analyzer.git
+
+cd ai-resume-analyzer
+
+### 2. Backend Setup
+
+cd backend
+
+npm install
+
+Create a `.env` file inside the backend folder.
+
+Add your Gemini API key:
+
+GEMINI_API_KEY=your_gemini_api_key_here
+
+Start the backend:
+
+npm start
+
+Backend runs on http://localhost:5000
+
+### 3. Frontend Setup
+
+Open a new terminal from the project root.
+
+cd frontend
+
+npm install
+
+Start the frontend:
+
+npm run dev
+
+Open the local URL displayed by Vite in your browser.
+
+## API Endpoint
+
+POST /api/resume/analyze
+
+Request Content-Type: multipart/form-data
+
+Field name: resume
